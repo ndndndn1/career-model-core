@@ -1,18 +1,111 @@
 {
-  "schema_version": "1.0.0",
-  "repository": "career-model-core",
+  "schema_version": "1.1.0",
+  "package_version": "0.2.0",
+  "repository": "flow-model-core",
   "modules": [
     {
       "id": "model-core",
-      "entrypoint": "POST /v1/run"
+      "module_ref": "flow-model-core/model-core@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "features": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "weights": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number"
+          },
+          "feature_count": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "score",
+          "feature_count"
+        ]
+      },
+      "schema_hash": "sha256:cc5c2bd3cf5074628fea6bf6cbcdf6cd315e44a4ed1664d6fc32a9449f5a6d07"
     },
     {
       "id": "assurance-core",
-      "entrypoint": "POST /v1/run"
+      "module_ref": "flow-model-core/assurance-core@0.2.0",
+      "version": "0.2.0",
+      "schema_version": "1.1.0",
+      "entrypoint": "POST /v1/run",
+      "input_ports": {
+        "type": "object",
+        "properties": {
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "passed": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "output_ports": {
+        "type": "object",
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "checks": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "passed",
+          "failed",
+          "checks"
+        ]
+      },
+      "schema_hash": "sha256:ad9267e6eeda5dd0d0b137025038f8cc63a6fafd9bbeda96a7ad24806dee152c"
     }
   ],
   "contracts": {
-    "run": "career-service-core/contracts-core@1.0.0",
+    "run": "flow-service-core/contracts-core@0.2.0",
     "lineage": "OpenLineage 2.0.2"
   },
   "data_policy": "public-safe synthetic inputs only"

@@ -1,8 +1,8 @@
 {
-  "corpus_snapshot": "corpus-f699e281f16de870",
+  "source": "generated-contract-catalog",
   "capabilities": [
     "model-core",
     "assurance-core"
   ],
-  "raw_requirement_text": false
+  "private_source_data": false
 }
