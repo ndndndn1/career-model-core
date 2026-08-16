@@ -1,7 +1,7 @@
 [project]
-name = "career-model-core"
-version = "0.1.0"
-description = "Shared model execution and assurance primitives for career modules"
+name = "flow-model-core"
+version = "0.2.0"
+description = "Shared model execution and assurance primitives for composable modules"
 requires-python = ">=3.12"
 dependencies = []
 
@@ -9,14 +9,14 @@ dependencies = []
 dev = ["pytest>=8.3", "ruff>=0.9"]
 
 [project.scripts]
-career-model-core = "career_model_core.cli:main"
+flow-model-core = "flow_model_core.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/career_model_core"]
+packages = ["src/flow_model_core"]
 
 [tool.ruff]
 line-length = 100
